@@ -89,6 +89,9 @@ services:
       - NAGIOSADMIN_USER=nagiosadmin
       - NAGIOSADMIN_PASS=nagios
       - NAGIOS_TIMEZONE=Asia/Kolkata
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: ["/bin/bash", "-c", "chmod 666 /var/run/docker.sock 2>/dev/null || true; exec /usr/local/bin/start_nagios"]
     depends_on:
       - frontend
       - backend
