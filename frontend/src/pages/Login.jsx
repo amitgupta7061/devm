@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Building2, Lock, Mail, ArrowRight, ShieldCheck, Wrench, GraduationCap, AlertCircle, Terminal, Cpu } from 'lucide-react';
 
-export default function Login({ onSwitchToRegister, onOpenDevOps }) {
+export default function Login({ onSwitchToRegister, onBackToHome }) {
   const { login } = useAuth();
   const toast = useToast();
   const [email, setEmail] = useState('');
@@ -45,35 +45,35 @@ export default function Login({ onSwitchToRegister, onOpenDevOps }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 flex flex-col justify-center py-10 sm:px-6 lg:px-8">
-      {/* Top Direct DevOps Jump for Evaluators */}
-      <div className="sm:mx-auto sm:w-full sm:max-w-md px-4 mb-4 text-center">
-        <button
-          onClick={onOpenDevOps}
-          type="button"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/90 hover:bg-slate-700 text-sky-400 text-xs font-bold border border-sky-500/30 shadow-lg transition transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-sky-400"
-        >
-          <Terminal className="w-4 h-4 text-emerald-400 animate-pulse" />
-          <span>Launch DevOps Architecture & Infrastructure Console</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
-      </div>
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-10 sm:px-6 lg:px-8">
+      {/* Back to Home Link */}
+      {onBackToHome && (
+        <div className="sm:mx-auto sm:w-full sm:max-w-md px-4 mb-4 text-center">
+          <button
+            onClick={onBackToHome}
+            type="button"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-slate-100 text-violet-700 text-xs font-bold border border-slate-200 shadow-sm transition focus-visible:ring-2 focus-visible:ring-violet-500"
+          >
+            <span>← Back to Smart Campus Home</span>
+          </button>
+        </div>
+      )}
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center px-4">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 shadow-xl shadow-sky-500/25 mb-3">
-          <Building2 className="w-9 h-9 text-white" />
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-violet-600 shadow-md shadow-violet-600/20 mb-3">
+          <Building2 className="w-8 h-8 text-white" />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           Smart Campus Service Portal
         </h2>
-        <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-emerald-400 flex items-center justify-center gap-1.5">
+        <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-violet-600 flex items-center justify-center gap-1.5">
           <Cpu className="w-3.5 h-3.5" />
-          Automated DevOps Lifecycle & Infrastructure Monitoring
+          Automated DevOps Lifecycle &amp; Monitoring
         </p>
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 sm:px-10 shadow-2xl rounded-2xl border border-slate-100">
+        <div className="bg-white py-8 px-6 sm:px-10 shadow-sm rounded-2xl border border-slate-200">
           {error && (
             <div role="alert" className="mb-5 p-3.5 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />

@@ -50,3 +50,4 @@ export default function NotFound({ onGoHome, onGoDevOps }) {
     </div>
   );
 }
+

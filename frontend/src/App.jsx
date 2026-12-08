@@ -1,21 +1,19 @@
 import React, { useState } from 'react';
 import { useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
-import DevOpsStatusBanner from './components/DevOpsStatusBanner';
 import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import StudentDashboard from './pages/StudentDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import StaffDashboard from './pages/StaffDashboard';
-import DevOpsMonitoring from './pages/DevOpsMonitoring';
 import NotFound from './pages/NotFound';
 import { Loader2 } from 'lucide-react';
 
 export default function App() {
   const { user, login, loading } = useAuth();
-  const [unauthView, setUnauthView] = useState('landing'); // 'landing' | 'login' | 'register' | 'devops'
-  const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'devops'
+  const [unauthView, setUnauthView] = useState('landing'); // 'landing' | 'login' | 'register'
+  const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard'
 
   if (loading) {
     return (
@@ -37,22 +35,11 @@ export default function App() {
 
   // Unauthenticated user routing (Landing Page is default!)
   if (!user) {
-    if (unauthView === 'devops') {
-      return (
-        <div className="min-h-screen bg-slate-950 flex flex-col font-sans">
-          <DevOpsStatusBanner onOpenDevOps={() => setUnauthView('devops')} />
-          <main className="flex-1">
-            <DevOpsMonitoring onBack={() => setUnauthView('landing')} />
-          </main>
-        </div>
-      );
-    }
-
     if (unauthView === 'login') {
       return (
         <Login
           onSwitchToRegister={() => setUnauthView('register')}
-          onOpenDevOps={() => setUnauthView('devops')}
+          onBackToHome={() => setUnauthView('landing')}
         />
       );
     }
@@ -70,7 +57,6 @@ export default function App() {
       <LandingPage
         onGoToLogin={() => setUnauthView('login')}
         onGoToRegister={() => setUnauthView('register')}
-        onGoToDevOps={() => setUnauthView('devops')}
         onDirectDemoLogin={handleDirectDemoLogin}
       />
     );
@@ -79,13 +65,10 @@ export default function App() {
   // Authenticated user view
   return (
     <div className="min-h-screen bg-slate-100/70 flex flex-col font-sans">
-      <DevOpsStatusBanner onOpenDevOps={() => setActiveTab('devops')} />
       <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
 
       <main className="flex-1">
-        {activeTab === 'devops' ? (
-          <DevOpsMonitoring onBack={() => setActiveTab('dashboard')} />
-        ) : user.role === 'admin' ? (
+        {user.role === 'admin' ? (
           <AdminDashboard user={user} />
         ) : user.role === 'staff' ? (
           <StaffDashboard user={user} />

@@ -74,7 +74,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
         Skip to main content
       </a>
 
-      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
+      <header className="bg-white text-slate-900 border-b border-slate-200 sticky top-0 z-40 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Brand Logo & Title */}
@@ -89,23 +89,19 @@ export default function Navbar({ activeTab, setActiveTab }) {
                   handleNavClick('dashboard');
                 }
               }}
-              className="flex items-center gap-3 cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-lg p-1 transition"
+              className="flex items-center gap-3 cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-lg p-1 transition"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
-                <Building2 className="w-6 h-6 text-white" />
+              <div className="w-9 h-9 rounded-lg bg-violet-600 flex items-center justify-center shadow-sm shadow-violet-600/20">
+                <Building2 className="w-5 h-5 text-white" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-indigo-200">
-                    SmartCampus
-                  </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
-                    <Cpu className="w-3 h-3" />
-                    DevOps Automated
+                  <span className="font-extrabold text-lg tracking-tight text-slate-900">
+                    SMART<span className="text-violet-600">CAMPUS</span>
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 hidden sm:block">
-                  Service Management & Infrastructure Monitoring Portal
+                <p className="text-[11px] text-slate-500 hidden sm:block">
+                  Service Management Portal
                 </p>
               </div>
             </div>
@@ -117,32 +113,37 @@ export default function Navbar({ activeTab, setActiveTab }) {
                 onClick={() => handleNavClick('dashboard')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                   activeTab === 'dashboard'
-                    ? 'bg-slate-800 text-white border border-slate-700'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-violet-50 text-violet-700 border border-violet-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Application Dashboard
+                Dashboard
               </button>
 
-              <button
-                type="button"
-                onClick={() => handleNavClick('devops')}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm ${
-                  activeTab === 'devops'
-                    ? 'bg-gradient-to-r from-sky-500 to-indigo-600 text-white ring-2 ring-sky-400/50'
-                    : 'bg-slate-800 text-sky-400 hover:bg-slate-700 hover:text-white border border-slate-700'
-                }`}
+              <a
+                href={`http://${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}:8085`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition"
               >
-                <Terminal className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-                <span>DevOps Command Center</span>
-              </button>
+                Nagios (:8085)
+              </a>
 
-              <div className="flex items-center gap-3 pl-3 border-l border-slate-800">
+              <a
+                href={`http://${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}:8080`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200 transition"
+              >
+                Jenkins (:8080)
+              </a>
+
+              <div className="flex items-center gap-3 pl-3 border-l border-slate-200">
                 <div className="text-right">
-                  <div className="text-sm font-semibold text-white leading-tight">
+                  <div className="text-sm font-semibold text-slate-900 leading-tight">
                     {user?.name}
                   </div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-500">
                     {getRoleBadge()}
                   </div>
                 </div>
@@ -153,7 +154,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
                 onClick={logout}
                 title="Sign Out"
                 aria-label="Sign Out of account"
-                className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-red-500/20 hover:text-red-300 transition-colors"
+                className="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition-colors"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -163,19 +164,10 @@ export default function Navbar({ activeTab, setActiveTab }) {
             <div className="flex md:hidden items-center gap-2">
               <button
                 type="button"
-                onClick={() => handleNavClick('devops')}
-                aria-label="DevOps Command Center"
-                className="p-2 rounded-lg bg-slate-800 text-sky-400 border border-slate-700"
-              >
-                <Terminal className="w-4 h-4 text-emerald-400" />
-              </button>
-
-              <button
-                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
-                className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -185,12 +177,12 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
         {/* Mobile Navigation Drawer / Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-800 bg-slate-900/98 px-4 pt-3 pb-6 space-y-4 shadow-2xl animate-in slide-in-from-top-2 duration-150">
+          <div className="md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-4 shadow-lg">
             {/* User Profile Info in Mobile */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div>
-                <div className="text-sm font-bold text-white">{user?.name}</div>
-                <div className="text-xs text-slate-400">{user?.email}</div>
+                <div className="text-sm font-bold text-slate-900">{user?.name}</div>
+                <div className="text-xs text-slate-500">{user?.email}</div>
               </div>
               <div>{getRoleBadge()}</div>
             </div>
@@ -199,37 +191,33 @@ export default function Navbar({ activeTab, setActiveTab }) {
               <button
                 type="button"
                 onClick={() => handleNavClick('dashboard')}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
-                  activeTab === 'dashboard'
-                    ? 'bg-sky-600 text-white font-bold'
-                    : 'text-slate-300 hover:bg-slate-800'
-                }`}
+                className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold bg-violet-600 text-white"
               >
                 Application Dashboard
               </button>
-
-              <button
-                type="button"
-                onClick={() => handleNavClick('devops')}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-between ${
-                  activeTab === 'devops'
-                    ? 'bg-gradient-to-r from-sky-500 to-indigo-600 text-white'
-                    : 'text-sky-400 bg-slate-800/80 hover:bg-slate-800'
-                }`}
+              <a
+                href={`http://${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}:8085`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200"
               >
-                <span className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-emerald-400" />
-                  DevOps Command Center
-                </span>
-                <span className="text-[10px] bg-slate-900/80 px-2 py-0.5 rounded text-emerald-300">Live</span>
-              </button>
+                Nagios Core (:8085)
+              </a>
+              <a
+                href={`http://${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}:8080`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-violet-700 bg-violet-50 border border-violet-200"
+              >
+                Jenkins CI/CD (:8080)
+              </a>
             </div>
 
-            <div className="pt-2 border-t border-slate-800">
+            <div className="pt-2 border-t border-slate-100">
               <button
                 type="button"
                 onClick={logout}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 transition"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 transition"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Sign Out</span>

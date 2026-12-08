@@ -1,33 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Building2, 
-  Terminal, 
-  Activity, 
-  ShieldCheck, 
-  Cpu, 
-  Wifi, 
-  Zap, 
-  Layers, 
-  ArrowRight, 
-  CheckCircle2, 
-  Users, 
-  Clock, 
-  Cloud, 
-  GitBranch, 
-  Server, 
-  Lock,
-  ChevronRight,
-  Sparkles,
-  BarChart3,
-  Flame,
-  Wrench,
+import {
+  Building2,
+  ArrowRight,
   GraduationCap,
+  ShieldCheck,
+  Wrench,
+  Activity,
+  GitBranch,
+  CheckCircle2,
   Menu,
-  X
+  X,
+  Server,
+  Cloud,
+  Box,
+  Terminal,
+  Clock
 } from 'lucide-react';
 
-export default function LandingPage({ onGoToLogin, onGoToRegister, onGoToDevOps, onDirectDemoLogin }) {
+export default function LandingPage({ onGoToLogin, onGoToRegister, onDirectDemoLogin }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const currentHost = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
+  const nagiosUrl = `http://${currentHost}:8085`;
+  const jenkinsUrl = `http://${currentHost}:8080`;
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -37,570 +31,436 @@ export default function LandingPage({ onGoToLogin, onGoToRegister, onGoToDevOps,
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
+  const timelineSteps = [
+    {
+      num: '01',
+      title: 'Submit & Track',
+      desc: 'Students report Wi-Fi, laboratory, classroom, or electrical issues in seconds with priority tags and real-time status tracking.',
+      icon: Clock,
+      accent: 'text-rose-500',
+      bgTint: 'bg-rose-50 border-rose-100 text-rose-600'
+    },
+    {
+      num: '02',
+      title: 'Coordinate & Assign',
+      desc: 'Campus administrators review incoming tickets, adjust urgency, and dispatch qualified maintenance staff with a single click.',
+      icon: ShieldCheck,
+      accent: 'text-violet-600',
+      bgTint: 'bg-violet-50 border-violet-100 text-violet-600'
+    },
+    {
+      num: '03',
+      title: 'Resolve & Verify',
+      desc: 'Field technicians update progress from Pending to In Progress and Resolved, attaching verified resolution remarks for full accountability.',
+      icon: CheckCircle2,
+      accent: 'text-indigo-600',
+      bgTint: 'bg-indigo-50 border-indigo-100 text-indigo-600'
+    },
+    {
+      num: '04',
+      title: 'Automate & Monitor',
+      desc: 'Containerized with multi-stage Docker on AWS EC2, automated via Terraform, Puppet & Jenkins CI/CD, and monitored 24/7 by Nagios Core.',
+      icon: Activity,
+      accent: 'text-emerald-600',
+      bgTint: 'bg-emerald-50 border-emerald-100 text-emerald-600'
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-sky-500 selection:text-white">
-      {/* ===================== NAVBAR ===================== */}
-      <nav className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
-              <Building2 className="w-6 h-6 text-white" />
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-violet-600 selection:text-white">
+      {/* ===================== CLEAN WHITE NAVBAR ===================== */}
+      <nav className="border-b border-slate-100 bg-white/95 backdrop-blur-md sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-lg bg-violet-600 flex items-center justify-center shadow-sm shadow-violet-600/20">
+              <Building2 className="w-5 h-5 text-white" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-black text-xl tracking-tight bg-gradient-to-r from-white via-sky-200 to-indigo-300 bg-clip-text text-transparent">
-                  SmartCampus
-                </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  DevOps Live
-                </span>
-              </div>
-            </div>
+            <span className="font-extrabold text-lg tracking-tight text-slate-900">
+              SMART<span className="text-violet-600">CAMPUS</span>
+            </span>
           </div>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
-            <a href="#features" className="hover:text-white transition">Features</a>
-            <a href="#devops-stack" className="hover:text-white transition">DevOps Architecture</a>
-            <a href="#facilities" className="hover:text-white transition">Campus Grid</a>
+          {/* Desktop Center Nav Links */}
+          <div className="hidden md:flex items-center gap-8 text-xs font-semibold text-slate-500">
+            <a href="#workflow" className="hover:text-violet-600 transition">How It Works</a>
+            <a href="#portals" className="hover:text-violet-600 transition">Role Portals</a>
+            <a href="#infrastructure" className="hover:text-violet-600 transition">DevOps Stack</a>
+            <a
+              href={nagiosUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-violet-600 transition flex items-center gap-1"
+            >
+              <span>Nagios</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">:8085</span>
+            </a>
+            <a
+              href={jenkinsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-violet-600 transition flex items-center gap-1"
+            >
+              <span>Jenkins</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200 font-bold">:8080</span>
+            </a>
           </div>
 
-          {/* Desktop Actions */}
+          {/* Desktop Right CTA */}
           <div className="hidden sm:flex items-center gap-3">
             <button
-              onClick={onGoToDevOps}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-400 hover:text-sky-300 text-xs font-bold border border-sky-500/30 shadow-md transition"
+              type="button"
+              onClick={onGoToRegister}
+              className="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-violet-600 transition"
             >
-              <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-              <span>DevOps Console</span>
+              Register
             </button>
-
             <button
+              type="button"
               onClick={onGoToLogin}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs font-bold shadow-lg shadow-sky-500/20 transition transform hover:scale-105"
+              className="px-5 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm shadow-violet-600/25 transition"
             >
-              Sign In / Portal
+              Login
             </button>
           </div>
 
           {/* Mobile Menu Toggle */}
           <div className="flex sm:hidden items-center gap-2">
             <button
-              onClick={onGoToDevOps}
-              aria-label="DevOps Console"
-              className="p-2 rounded-lg bg-slate-900 text-sky-400 border border-slate-800"
-            >
-              <Terminal className="w-4 h-4 text-emerald-400" />
-            </button>
-            <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
-              className="p-2 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800"
+              className="p-2 rounded-lg bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu Dropdown */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="sm:hidden border-t border-slate-800 bg-slate-950/98 px-4 pt-3 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-150">
-            <div className="flex flex-col gap-2 text-xs font-semibold text-slate-300">
-              <a 
-                href="#features" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 rounded-lg hover:bg-slate-900 transition"
-              >
-                Features
-              </a>
-              <a 
-                href="#devops-stack" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 rounded-lg hover:bg-slate-900 transition"
-              >
-                DevOps Architecture
-              </a>
-              <a 
-                href="#facilities" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 rounded-lg hover:bg-slate-900 transition"
-              >
-                Campus Grid
-              </a>
+          <div className="sm:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 space-y-3 shadow-lg">
+            <div className="flex flex-col gap-1 text-xs font-semibold text-slate-600">
+              <a href="#workflow" onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-lg hover:bg-slate-50">How It Works</a>
+              <a href="#portals" onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-lg hover:bg-slate-50">Role Portals</a>
+              <a href="#infrastructure" onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-lg hover:bg-slate-50">DevOps Stack</a>
+              <a href={nagiosUrl} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg hover:bg-slate-50 text-emerald-700">Nagios Core (:8085)</a>
+              <a href={jenkinsUrl} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg hover:bg-slate-50 text-violet-700">Jenkins CI/CD (:8080)</a>
             </div>
-
-            <div className="pt-2 border-t border-slate-800 flex flex-col gap-2">
+            <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
               <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onGoToDevOps();
-                }}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-sky-400 text-xs font-bold border border-sky-500/30"
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); onGoToLogin(); }}
+                className="w-full py-2.5 rounded-lg bg-violet-600 text-white text-xs font-bold shadow-sm"
               >
-                <Terminal className="w-4 h-4 text-emerald-400" />
-                <span>DevOps Command Center</span>
+                Login to Portal
               </button>
-
               <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onGoToLogin();
-                }}
-                className="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-bold shadow-lg"
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); onGoToRegister(); }}
+                className="w-full py-2.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold"
               >
-                Sign In to Portal
+                Create Account
               </button>
             </div>
           </div>
         )}
       </nav>
 
-      {/* ===================== HERO SECTION ===================== */}
-      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
-        {/* Ambient Gradient Glows */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-sky-600/20 via-indigo-600/20 to-purple-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+      {/* ===================== HERO SECTION (PURE WHITE SPLIT) ===================== */}
+      <section className="bg-white pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 border border-violet-100 text-[11px] font-bold text-violet-700">
+                <span className="w-1.5 h-1.5 rounded-full bg-violet-600"></span>
+                <span>Automated DevOps Campus Platform</span>
+              </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-sky-300 shadow-inner">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Next-Gen Smart Campus Facilities & Lifecycle Observability</span>
-            </div>
+              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.12]">
+                Welcome To <br />
+                <span className="text-violet-600">SMART CAMPUS</span>
+              </h1>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
-              Campus Service Management{' '}
-              <span className="bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-                Powered by DevOps Automation
-              </span>
-            </h1>
-
-            <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto font-normal">
-              Empowering students, campus administrators, and engineering field technicians with instantaneous complaint triage, automated infrastructure provisioning, and continuous monitoring.
-            </p>
-
-            {/* Direct CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
-              <button
-                onClick={onGoToDevOps}
-                className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold shadow-xl shadow-sky-500/25 transition transform hover:-translate-y-0.5"
-              >
-                <Terminal className="w-4 h-4 text-emerald-300" />
-                <span>Launch Live DevOps Console</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={onGoToLogin}
-                className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-white text-xs sm:text-sm font-bold border border-slate-700 transition"
-              >
-                <Users className="w-4 h-4 text-sky-400" />
-                <span>Access Campus Portals</span>
-              </button>
-            </div>
-
-            {/* Quick Demo Role Cards Banner */}
-            <div className="pt-8">
-              <p className="text-xs uppercase font-extrabold tracking-widest text-slate-400 mb-3">
-                Instant 1-Click Role Access (No Typing Needed)
+              <p className="text-sm sm:text-base text-slate-500 leading-relaxed max-w-lg">
+                A clean, modern way to submit campus service requests, dispatch maintenance teams, and run automated DevOps pipelines &amp; infrastructure monitoring on AWS.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto">
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
-                  onClick={() => onDirectDemoLogin('student@lpu.in')}
-                  className="p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/80 hover:border-blue-500/60 transition group flex items-center gap-3 text-left shadow-lg"
+                  type="button"
+                  onClick={onGoToLogin}
+                  className="px-6 py-3 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-violet-600/20 transition flex items-center gap-2"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition flex items-center justify-center">
-                    <GraduationCap className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white">Student Portal</div>
-                    <div className="text-[11px] text-slate-400">Lodge & track tickets</div>
-                  </div>
+                  <span>Open Portal</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
 
-                <button
-                  onClick={() => onDirectDemoLogin('admin@lpu.in')}
-                  className="p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/80 hover:border-purple-500/60 transition group flex items-center gap-3 text-left shadow-lg"
+                <a
+                  href={nagiosUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold border border-slate-200 transition flex items-center gap-2"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition flex items-center justify-center">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white">Admin Console</div>
-                    <div className="text-[11px] text-slate-400">Triage & dispatch</div>
-                  </div>
-                </button>
+                  <Activity className="w-4 h-4 text-emerald-600" />
+                  <span>Nagios (:8085)</span>
+                </a>
+              </div>
+            </div>
 
-                <button
-                  onClick={() => onDirectDemoLogin('sunil.network@lpu.in')}
-                  className="p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/80 hover:border-emerald-500/60 transition group flex items-center gap-3 text-left shadow-lg"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition flex items-center justify-center">
-                    <Wrench className="w-5 h-5" />
+            {/* Right Clean Editorial Illustration Card */}
+            <div className="lg:col-span-6">
+              <div className="relative bg-gradient-to-br from-violet-50 via-indigo-50/60 to-rose-50/50 rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm">
+                {/* Floating architectural preview cards */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                    <div className="w-9 h-9 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center">
+                      <Box className="w-5 h-5" />
+                    </div>
+                    <div className="text-xs font-bold text-slate-900">Docker Compose</div>
+                    <div className="text-[11px] text-slate-500">Frontend, Backend, MongoDB, Nagios &amp; Jenkins</div>
+                    <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                      Healthy
+                    </span>
                   </div>
-                  <div>
-                    <div className="text-xs font-bold text-white">Staff Queue</div>
-                    <div className="text-[11px] text-slate-400">Field work orders</div>
+
+                  <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                    <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                      <Activity className="w-5 h-5" />
+                    </div>
+                    <div className="text-xs font-bold text-slate-900">Nagios Core</div>
+                    <div className="text-[11px] text-slate-500">Live host &amp; container telemetry on Port 8085</div>
+                    <span className="inline-block text-[10px] font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">
+                      24/7 Active
+                    </span>
                   </div>
-                </button>
+
+                  <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                    <div className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                      <GitBranch className="w-5 h-5" />
+                    </div>
+                    <div className="text-xs font-bold text-slate-900">Jenkins CI/CD</div>
+                    <div className="text-[11px] text-slate-500">7-stage automated pipeline on Port 8080</div>
+                    <span className="inline-block text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">
+                      Automated
+                    </span>
+                  </div>
+
+                  <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                    <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                      <Cloud className="w-5 h-5" />
+                    </div>
+                    <div className="text-xs font-bold text-slate-900">AWS + Terraform</div>
+                    <div className="text-[11px] text-slate-500">IaC provisioning &amp; Puppet configuration</div>
+                    <span className="inline-block text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
+                      ap-south-1
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===================== METRICS STRIP ===================== */}
-      <section className="border-y border-slate-800 bg-slate-900/60 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="space-y-1">
-              <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-                99.98%
-              </div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Infrastructure Uptime
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent">
-                4.2 hrs
-              </div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Avg Resolution Time
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-purple-400 to-indigo-500 bg-clip-text text-transparent">
-                96.6%
-              </div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Docker Footprint Reduction
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
-                8 / 8
-              </div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Nagios Proactive Checks OK
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================== FEATURES SECTION ===================== */}
-      <section id="features" className="py-20 bg-slate-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-sky-400">
-              Core Capabilities
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-white">
-              End-to-End Service Life Cycle
+      {/* ===================== TIMELINE SECTION (SOFT LIGHT GRAY) ===================== */}
+      <section id="workflow" className="bg-slate-50 py-20 border-y border-slate-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              What Is It All About?
             </h2>
-            <p className="text-sm text-slate-400">
-              A comprehensive system uniting student reporting, administrative dispatch, and automated infrastructure health.
+            <p className="mt-2 text-xs sm:text-sm text-slate-500">
+              A seamless workflow connecting campus operations with automated DevOps delivery.
+            </p>
+          </div>
+
+          <div className="relative space-y-12">
+            {/* Vertical center line on desktop */}
+            <div className="hidden md:block absolute left-1/2 top-4 bottom-4 w-px border-l-2 border-dashed border-rose-200 -translate-x-1/2"></div>
+
+            {timelineSteps.map((step, idx) => {
+              const Icon = step.icon;
+              const isEven = idx % 2 === 1;
+              return (
+                <div key={step.num} className="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                  {/* Center Dot */}
+                  <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-rose-500 ring-4 ring-rose-100 z-10"></div>
+
+                  {/* Text Column */}
+                  <div className={`${isEven ? 'md:order-2 md:pl-10' : 'md:text-right md:pr-10'} space-y-2`}>
+                    <div className={`text-sm font-black tracking-wider ${step.accent}`}>
+                      {step.num}
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900">{step.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
+
+                  {/* Visual Card Column */}
+                  <div className={`${isEven ? 'md:order-1 md:pr-10' : 'md:pl-10'}`}>
+                    <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+                      <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center flex-shrink-0 ${step.bgTint}`}>
+                        <Icon className="w-7 h-7" />
+                      </div>
+                      <div className="space-y-1">
+                        <div className="text-xs font-bold text-slate-900">Step {step.num}: {step.title}</div>
+                        <div className="text-[11px] text-slate-400">Verified SmartCampus Workflow</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== 1-CLICK ROLE PORTALS (WHITE) ===================== */}
+      <section id="portals" className="bg-white py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Instant Role Portals
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm text-slate-500">
+              Select a role below for 1-click evaluation access—no manual typing required.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center font-bold">
+            <button
+              type="button"
+              onClick={() => onDirectDemoLogin('student@lpu.in')}
+              className="text-left bg-white hover:bg-violet-50/40 p-6 rounded-2xl border border-slate-200 hover:border-violet-300 shadow-sm transition group"
+            >
+              <div className="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
                 <GraduationCap className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-white">Self-Service Student Redressal</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Students submit complaints with categories, priority escalation, and exact building identifiers, receiving instant tracking IDs.
+              <h3 className="text-base font-bold text-slate-900 group-hover:text-violet-700 transition">Student Portal</h3>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Submit Wi-Fi, hostel, classroom &amp; lab complaints and track live resolution progress.
               </p>
-            </div>
+              <div className="mt-4 text-xs font-bold text-violet-600 flex items-center gap-1">
+                <span>Login as Student</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </div>
+            </button>
 
-            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold">
+            <button
+              type="button"
+              onClick={() => onDirectDemoLogin('admin@lpu.in')}
+              className="text-left bg-white hover:bg-violet-50/40 p-6 rounded-2xl border border-slate-200 hover:border-violet-300 shadow-sm transition group"
+            >
+              <div className="w-11 h-11 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center mb-4">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-white">Admin Triage & Workload Dispatch</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Campus administrators balance workload across maintenance engineers, escalate urgent tickets, and monitor SLA turnaround metrics.
+              <h3 className="text-base font-bold text-slate-900 group-hover:text-violet-700 transition">Administrator</h3>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                View campus analytics, prioritize tickets, manage staff accounts, and assign tasks.
               </p>
-            </div>
+              <div className="mt-4 text-xs font-bold text-violet-600 flex items-center gap-1">
+                <span>Login as Admin</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </div>
+            </button>
 
-            <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">
-                <Activity className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-white">Full-Stack DevOps Observability</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Underlying servers and containers are continuously validated with Nagios health checks, Docker healthchecks, and Jenkins CI/CD.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================== CAMPUS FACILITIES SECTION ===================== */}
-      <section id="facilities" className="py-20 bg-slate-900/50 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-sky-400">
-              Campus Facilities & Diagnostics
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-white">
-              Covering Every Corner of the Campus
-            </h2>
-            <p className="text-sm text-slate-400">
-              Integrated real-time incident resolution across academic, laboratory, residential, and network infrastructure.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Card 1: Wi-Fi */}
-            <div className="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition duration-300 shadow-xl flex flex-col">
-              <div className="h-44 overflow-hidden relative bg-slate-800">
-                <img
-                  src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80"
-                  alt="Campus Library & Wi-Fi"
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold bg-sky-500 text-white">
-                  High Priority
-                </span>
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-2">
-                <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Wifi className="w-4 h-4 text-sky-400" />
-                    <span>Wi-Fi & Network Grid</span>
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                    AP channel congestion, fiber disconnects, and captive portal authentication issues across blocks and libraries.
-                  </p>
-                </div>
-                <div className="pt-2 text-[11px] text-sky-400 font-semibold flex items-center gap-1">
-                  <span>Assigned to IT Network Ops</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2: Laboratories */}
-            <div className="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-purple-500/50 transition duration-300 shadow-xl flex flex-col">
-              <div className="h-44 overflow-hidden relative bg-slate-800">
-                <img
-                  src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80"
-                  alt="Computing Lab Workstations"
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold bg-purple-500 text-white">
-                  Academic Labs
-                </span>
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-2">
-                <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Cpu className="w-4 h-4 text-purple-400" />
-                    <span>Computer & Cloud Labs</span>
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                    Workstation OS corruption, dual-boot bootloader recovery, switch port drops, and IDE environment sync.
-                  </p>
-                </div>
-                <div className="pt-2 text-[11px] text-purple-400 font-semibold flex items-center gap-1">
-                  <span>Managed by Lab Engineering</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </div>
-              </div>
-            </div>
-
-            {/* Card 3: Classrooms */}
-            <div className="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition duration-300 shadow-xl flex flex-col">
-              <div className="h-44 overflow-hidden relative bg-slate-800">
-                <img
-                  src="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=700&q=80"
-                  alt="Smart Classrooms"
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold bg-indigo-500 text-white">
-                  Lecture Halls
-                </span>
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-2">
-                <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-indigo-400" />
-                    <span>Smart Lecture Halls</span>
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                    Ceiling projector lamp maintenance, HDMI transceivers, sound PA systems, and interactive podium diagnostics.
-                  </p>
-                </div>
-                <div className="pt-2 text-[11px] text-indigo-400 font-semibold flex items-center gap-1">
-                  <span>Fast-Track Escalation</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </div>
-              </div>
-            </div>
-
-            {/* Card 4: Electrical & Maintenance */}
-            <div className="group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/50 transition duration-300 shadow-xl flex flex-col">
-              <div className="h-44 overflow-hidden relative bg-slate-800">
-                <img
-                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80"
-                  alt="Electrical & HVAC"
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold bg-amber-500 text-white">
-                  Hostel & Power
-                </span>
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-2">
-                <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-amber-400" />
-                    <span>Power, HVAC & Water</span>
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                    Hostel water filtration chillers, electrical socket sparking safety, air conditioning repair, and sanitation.
-                  </p>
-                </div>
-                <div className="pt-2 text-[11px] text-amber-400 font-semibold flex items-center gap-1">
-                  <span>24x7 Facility Services</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================== DEVOPS STACK DEEP-DIVE ===================== */}
-      <section id="devops-stack" className="py-20 bg-slate-950 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">
-              DevOps Advanced Configuration Management
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-white">
-              The 5 Pillars of Our Automation Toolchain
-            </h2>
-            <p className="text-sm text-slate-400">
-              From bare-metal cloud provisioning to continuous quality gates and proactive server health polling.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
-            {/* Tool 1: Terraform */}
-            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center font-bold">
-                <Cloud className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-sm text-white">1. Terraform</h3>
-              <div className="text-xs text-sky-400 font-semibold">AWS IaC Provisioning</div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Automates AWS VPC, Subnet, Internet Gateway, 6 Security Groups, and cost-effective EC2 compute.
-              </p>
-              <div className="pt-2 font-mono text-[10px] text-slate-500">terraform/main.tf</div>
-            </div>
-
-            {/* Tool 2: Puppet */}
-            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 transition space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold">
-                <Terminal className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-sm text-white">2. Puppet</h3>
-              <div className="text-xs text-amber-400 font-semibold">Config Management</div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Enforces Docker installation, sets user permissions, builds systemd services, and deploys NRPE.
-              </p>
-              <div className="pt-2 font-mono text-[10px] text-slate-500">puppet/manifests/site.pp</div>
-            </div>
-
-            {/* Tool 3: Docker */}
-            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">
-                <Server className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-sm text-white">3. Docker</h3>
-              <div className="text-xs text-blue-400 font-semibold">Multi-Stage Containers</div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Nginx multi-stage build (28.4MB), Express API, MongoDB 7.0, and healthcheck orchestration.
-              </p>
-              <div className="pt-2 font-mono text-[10px] text-slate-500">docker-compose.yml</div>
-            </div>
-
-            {/* Tool 4: Jenkins */}
-            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold">
-                <GitBranch className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-sm text-white">4. Jenkins</h3>
-              <div className="text-xs text-indigo-400 font-semibold">Declarative CI/CD</div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                7 pipeline stages: SCM Checkout, Lint, Unit Tests, Vite Build, Image Push, Deploy, and Smoke Test.
-              </p>
-              <div className="pt-2 font-mono text-[10px] text-slate-500">jenkins/Jenkinsfile</div>
-            </div>
-
-            {/* Tool 5: Nagios */}
-            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">
-                <Activity className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-sm text-white">5. Nagios Core</h3>
-              <div className="text-xs text-emerald-400 font-semibold">Continuous Monitoring</div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                8 active checks for Web, /api/health, DB port 27017, Disk, CPU Load, RAM, and Docker daemon.
-              </p>
-              <div className="pt-2 font-mono text-[10px] text-slate-500">nagios/nagios.cfg</div>
-            </div>
-          </div>
-
-          {/* Interactive CTA to DevOps console */}
-          <div className="p-8 rounded-3xl bg-gradient-to-r from-sky-900/60 via-slate-900 to-indigo-900/60 border border-slate-700 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
-            <div className="space-y-1">
-              <h3 className="text-xl font-bold text-white">
-                Inspect the Live DevOps Command Center
-              </h3>
-              <p className="text-xs text-slate-300">
-                Trigger simulated Jenkins pipeline runs, inject chaos engineering database outages, and view raw JSON health telemetry.
-              </p>
-            </div>
             <button
-              onClick={onGoToDevOps}
-              className="px-6 py-3 rounded-xl bg-white text-slate-900 hover:bg-sky-50 font-black text-xs shadow-lg transition transform hover:scale-105 flex items-center gap-2 flex-shrink-0"
+              type="button"
+              onClick={() => onDirectDemoLogin('staff@lpu.in')}
+              className="text-left bg-white hover:bg-violet-50/40 p-6 rounded-2xl border border-slate-200 hover:border-violet-300 shadow-sm transition group"
             >
-              <Terminal className="w-4 h-4 text-sky-600" />
-              <span>Launch Interactive Console</span>
-              <ArrowRight className="w-4 h-4 text-slate-900" />
+              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <Wrench className="w-6 h-6" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 group-hover:text-violet-700 transition">Maintenance Staff</h3>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Inspect assigned tasks, update work status, and submit resolution remarks.
+              </p>
+              <div className="mt-4 text-xs font-bold text-violet-600 flex items-center gap-1">
+                <span>Login as Staff</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </div>
             </button>
           </div>
         </div>
       </section>
 
-      {/* ===================== FOOTER ===================== */}
-      <footer className="border-t border-slate-800 bg-slate-950 py-10 text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-sky-600 flex items-center justify-center text-white">
-              <Building2 className="w-3.5 h-3.5" />
+      {/* ===================== DEVOPS INFRASTRUCTURE ACCESS (LIGHT GRAY) ===================== */}
+      <section id="infrastructure" className="bg-slate-50 py-16 border-t border-slate-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-1.5 text-center md:text-left">
+              <h3 className="text-xl font-bold text-slate-900">
+                Dedicated DevOps Portals
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 max-w-xl">
+                Access live Nagios Core infrastructure telemetry on port 8085 or Jenkins CI/CD pipelines on port 8080.
+              </p>
             </div>
-            <span className="font-bold text-slate-300">Smart Campus Service Management System</span>
+            <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
+              <a
+                href={nagiosUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2"
+              >
+                <Activity className="w-4 h-4" />
+                <span>Open Nagios (:8085)</span>
+              </a>
+              <a
+                href={jenkinsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2"
+              >
+                <GitBranch className="w-4 h-4" />
+                <span>Open Jenkins (:8080)</span>
+              </a>
+            </div>
           </div>
-          <div>
-            &copy; {new Date().getFullYear()} SmartCampus DevOps. Built with React, Express, MongoDB, Terraform, Puppet, Docker, Jenkins & Nagios.
+        </div>
+      </section>
+
+      {/* ===================== CLEAN MULTI-COLUMN LIGHT FOOTER ===================== */}
+      <footer className="bg-white border-t border-slate-100 py-12 text-xs text-slate-500">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="md:col-span-2 space-y-3">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-violet-600 flex items-center justify-center text-white">
+                <Building2 className="w-4 h-4" />
+              </div>
+              <span className="font-extrabold text-sm text-slate-900">SMARTCAMPUS</span>
+            </div>
+            <p className="text-xs text-slate-500 max-w-sm leading-relaxed">
+              Smart Campus Service Management System powered by React, Node.js, MongoDB, Docker Compose, Terraform, Puppet, Jenkins, and Nagios Core.
+            </p>
           </div>
+
+          <div className="space-y-2">
+            <div className="font-bold text-slate-900">Application</div>
+            <ul className="space-y-1.5">
+              <li><button type="button" onClick={onGoToLogin} className="hover:text-violet-600 transition">Sign In</button></li>
+              <li><button type="button" onClick={onGoToRegister} className="hover:text-violet-600 transition">Register</button></li>
+              <li><a href="#workflow" className="hover:text-violet-600 transition">Workflow</a></li>
+            </ul>
+          </div>
+
+          <div className="space-y-2">
+            <div className="font-bold text-slate-900">DevOps Services</div>
+            <ul className="space-y-1.5">
+              <li><a href={nagiosUrl} target="_blank" rel="noopener noreferrer" className="hover:text-violet-600 transition">Nagios Core (:8085)</a></li>
+              <li><a href={jenkinsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-violet-600 transition">Jenkins CI/CD (:8080)</a></li>
+              <li><span className="text-slate-400">AWS EC2 (ap-south-1)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>&copy; {new Date().getFullYear()} SmartCampus. All rights reserved.</span>
+          <span>Containerized DevOps Architecture</span>
         </div>
       </footer>
     </div>

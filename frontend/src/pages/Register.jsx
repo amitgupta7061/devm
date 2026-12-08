@@ -35,19 +35,19 @@ export default function Register({ onSwitchToLogin }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-lg text-center">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 shadow-xl mb-3">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-violet-600 shadow-md shadow-violet-600/20 mb-3">
           <Building2 className="w-8 h-8 text-white" />
         </div>
-        <h2 className="text-2xl font-extrabold text-white">Create Campus Account</h2>
-        <p className="mt-1 text-xs text-emerald-400 uppercase tracking-widest font-semibold">
-          Automated DevOps Lifecycle & Service Management
+        <h2 className="text-2xl font-extrabold text-slate-900">Create Campus Account</h2>
+        <p className="mt-1 text-xs text-violet-600 uppercase tracking-widest font-semibold">
+          Automated DevOps Lifecycle &amp; Service Management
         </p>
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-lg px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 sm:px-10 shadow-2xl rounded-2xl border border-slate-100">
+        <div className="bg-white py-8 px-6 sm:px-10 shadow-sm rounded-2xl border border-slate-200">
           {error && (
             <div role="alert" className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />

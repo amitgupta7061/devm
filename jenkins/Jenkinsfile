@@ -109,9 +109,8 @@ pipeline {
                 echo "  STAGE 6: Deploying Multi-container Stack via Compose"
                 echo "=================================================="
                 sh """
-                    echo "Starting MongoDB, Backend API, and Frontend Nginx..."
-                    docker compose down --remove-orphans || true
-                    docker compose up -d --build
+                    echo "Starting MongoDB, Backend API, Frontend Nginx, and Nagios..."
+                    docker compose up -d --build frontend backend mongo nagios
                     echo "Containers initiated successfully."
                 """
             }
@@ -131,7 +130,7 @@ pipeline {
 
                     # Verify Backend REST API
                     for i in {1..12}; do
-                        RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:5000/api/health || true)
+                        RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" http://backend:5000/api/health || true)
                         if [ "$RESPONSE" = "200" ] || [ "$RESPONSE" = "503" ]; then
                             echo "✅ Backend API is reachable (HTTP $RESPONSE)."
                             break
@@ -141,7 +140,7 @@ pipeline {
                     done
 
                     # Verify Frontend Web Server
-                    FRONTEND_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000 || true)
+                    FRONTEND_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://frontend:80 || true)
                     echo "✅ Frontend Web Server reachable (HTTP $FRONTEND_STATUS)."
 
                     # Probe plain metrics for Nagios
