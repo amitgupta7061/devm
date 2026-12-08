@@ -63,7 +63,7 @@ pipeline {
                 echo "  STAGE 3: Executing Automated Backend Test Suite "
                 echo "=================================================="
                 dir('backend') {
-                    sh 'npm test'
+                    sh 'npm ci && npm test'
                 }
             }
         }
@@ -78,6 +78,7 @@ pipeline {
                 echo "=================================================="
                 dir('frontend') {
                     sh '''
+                        npm ci
                         npm run build
                         echo "Frontend build successfully generated in ./dist"
                     '''
@@ -110,7 +111,7 @@ pipeline {
                 echo "=================================================="
                 sh """
                     echo "Starting MongoDB, Backend API, Frontend Nginx, and Nagios..."
-                    docker compose up -d --build frontend backend mongo nagios
+                    docker-compose up -d --build frontend backend mongo nagios
                     echo "Containers initiated successfully."
                 """
             }
@@ -144,7 +145,7 @@ pipeline {
                     echo "✅ Frontend Web Server reachable (HTTP $FRONTEND_STATUS)."
 
                     # Probe plain metrics for Nagios
-                    curl -s http://localhost:5000/api/health/metrics | head -n 8
+                    curl -s http://backend:5000/api/health/metrics | head -n 8
                 '''
             }
         }
@@ -166,7 +167,7 @@ pipeline {
         }
         failure {
             echo "❌ FAILURE: Pipeline stages failed. Inspect console output above."
-            sh 'docker compose logs --tail=50'
+            sh 'docker-compose logs --tail=50 || true'
         }
     }
 }
