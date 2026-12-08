@@ -103,7 +103,9 @@ services:
   # CI/CD Service: Jenkins LTS (Port 8080)
   # ==========================================================
   jenkins:
-    image: jenkins/jenkins:lts
+    build:
+      context: ./jenkins
+      dockerfile: Dockerfile
     container_name: smart_campus_jenkins
     restart: unless-stopped
     user: root
