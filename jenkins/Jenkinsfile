@@ -110,9 +110,9 @@ pipeline {
                 echo "  STAGE 6: Deploying Multi-container Stack via Compose"
                 echo "=================================================="
                 sh """
-                    echo "Starting MongoDB, Backend API, Frontend Nginx, and Nagios..."
-                    docker rm -f smart_campus_mongodb smart_campus_backend smart_campus_frontend smart_campus_nagios || true
-                    docker-compose up -d --build frontend backend mongo nagios
+                    echo "Starting MongoDB, Backend API, and Frontend Nginx..."
+                    docker rm -f smart_campus_mongodb smart_campus_backend smart_campus_frontend || true
+                    docker-compose up -d --build frontend backend mongo
                     docker network connect smart_campus_campus_net smart_campus_jenkins || true
                     echo "Containers initiated successfully."
                 """
